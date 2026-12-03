@@ -1,0 +1,28 @@
+
+name: Xbox 360 - Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+
+      - name: Preparar ambiente
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git cmake ninja-build build-essential
+
+      - name: Verificar ambiente
+        run: |
+          echo "Ambiente de compilação preparado!"
+          cmake --version
+          gcc --version
+          
